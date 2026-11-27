@@ -2,41 +2,34 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 
-{ inputs, ... }:
 {
-  programs.home-manager.enable = true;
+  imports = [ ../shared ];
 
-  imports = [
-    inputs.catppuccin.homeModules.catppuccin
-    inputs.nix-index-database.homeModules.nix-index
+  things = {
+    variables.doNotTrack = true;
 
-    ../shared/variables.nix
-    ../shared/catppuccin.nix
+    vscode.enable = true;
+    ghostty.enable = true;
 
-    ../shared/apps/vscode.nix
-    ../shared/apps/ghostty.nix
+    fish.enable = true;
+    zsh.enable = true;
+    starship.enable = true;
+    direnv.enable = true;
 
-    ../shared/programs/fish.nix
-    ../shared/programs/zsh.nix
-    ../shared/programs/starship.nix
-    ../shared/programs/direnv.nix
+    rust.enable = true;
+    go.enable = true;
 
-    ../shared/programs/git.nix
-    ../shared/programs/bat.nix
-    ../shared/programs/helix.nix
-    ../shared/programs/go.nix
-    ../shared/programs/eza.nix
-    ../shared/programs/rust.nix
-    ../shared/programs/tealdeer.nix
+    vcs.enable = true;
+    vcs.enableSigning = true;
 
-    ./fonts.nix
-  ];
+    bat.enable = true;
+    comma.enable = true;
+    helix.enable = true;
+    eza.enable = true;
+    tealdeer.enable = true;
 
-  programs.bash.enable = true;
-  xdg.enable = true;
-
-  programs.nix-index.enable = true;
-  programs.nix-index-database.comma.enable = true;
+    fonts.enable = true;
+  };
 
   home.stateVersion = "24.11";
 }

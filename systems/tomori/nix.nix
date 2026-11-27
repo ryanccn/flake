@@ -4,7 +4,6 @@
 
 {
   pkgs,
-  lib,
   config,
   ...
 }:
@@ -24,20 +23,10 @@
       "flakes"
     ];
 
-    extra-platforms = [
-      "aarch64-darwin"
-      "x86_64-darwin"
-    ];
-
-    # Included in default config
-    # build-users-group = "nixbld";
-
     trusted-users = [ "ryan" ];
     sandbox = true;
     use-xdg-base-directories = true;
-
-    extra-substituters = [ ];
-    extra-trusted-public-keys = [ ];
+    warn-dirty = false;
   };
 
   environment.profiles = [
@@ -47,8 +36,6 @@
 
   nixpkgs = {
     hostPlatform = "aarch64-darwin";
-    # config.allowUnfree = true;
-    config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [ ];
 
     overlays = [
       (_: prev: {

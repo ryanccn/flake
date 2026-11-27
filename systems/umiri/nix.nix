@@ -26,9 +26,7 @@
     sandbox = true;
     use-xdg-base-directories = true;
     auto-optimise-store = true;
-
-    extra-substituters = [ ];
-    extra-trusted-public-keys = [ ];
+    warn-dirty = false;
   };
 
   nix.gc = {

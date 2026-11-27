@@ -2,33 +2,22 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 
-{ inputs, ... }:
 {
-  programs.home-manager.enable = true;
+  imports = [ ../shared ];
 
-  imports = [
-    inputs.catppuccin.homeModules.catppuccin
-    inputs.nix-index-database.homeModules.nix-index
+  things = {
+    fish.enable = true;
+    zsh.enable = true;
+    starship.enable = true;
 
-    ../shared/variables.nix
-    ../shared/catppuccin.nix
+    vcs.enable = true;
 
-    ../shared/programs/fish.nix
-    ../shared/programs/zsh.nix
-    ../shared/programs/starship.nix
-
-    ../shared/programs/git.nix
-    ../shared/programs/bat.nix
-    ../shared/programs/helix.nix
-    ../shared/programs/eza.nix
-    ../shared/programs/tealdeer.nix
-  ];
-
-  programs.bash.enable = true;
-  xdg.enable = true;
-
-  programs.nix-index.enable = true;
-  programs.nix-index-database.comma.enable = true;
+    bat.enable = true;
+    comma.enable = true;
+    helix.enable = true;
+    eza.enable = true;
+    tealdeer.enable = true;
+  };
 
   home.stateVersion = "26.05";
 }

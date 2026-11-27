@@ -2,10 +2,16 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 
-{
-  programs.eza = {
-    enable = true;
-    icons = "auto";
-    extraOptions = [ "--all" ];
+{ lib, config, ... }: {
+  options.things.eza = {
+    enable = lib.mkEnableOption "things.eza";
+  };
+
+  config = lib.mkIf config.things.eza.enable {
+    programs.eza = {
+      enable = true;
+      icons = "auto";
+      extraOptions = [ "--all" ];
+    };
   };
 }

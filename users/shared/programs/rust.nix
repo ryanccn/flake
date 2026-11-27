@@ -2,24 +2,36 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 
-{ inputs, pkgs, ... }:
+{
+  inputs,
+  pkgs,
+  lib,
+  config,
+  ...
+}:
 let
   rust-bin = inputs.rust-overlay.lib.mkRustBin { } pkgs;
 in
 {
-  home.packages = with pkgs; [
-    (rust-bin.stable.latest.default.override {
-      extensions = [
-        "rust-src"
-        "rust-analyzer"
-        "llvm-tools-preview"
-      ];
-    })
+  options.things.rust = {
+    enable = lib.mkEnableOption "things.rust";
+  };
 
-    cargo-audit
-    cargo-bloat
-    cargo-cache
-    cargo-deny
-    cargo-expand
-  ];
+  config = lib.mkIf config.things.rust.enable {
+    home.packages = with pkgs; [
+      (rust-bin.stable.latest.default.override {
+        extensions = [
+          "rust-src"
+          "rust-analyzer"
+          "llvm-tools-preview"
+        ];
+      })
+
+      cargo-audit
+      cargo-bloat
+      cargo-cache
+      cargo-deny
+      cargo-expand
+    ];
+  };
 }
