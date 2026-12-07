@@ -35,7 +35,7 @@ jobs:
           persist-credentials: false
 
       - name: Install Nix
-        uses: NixOS/nix-installer-action@v1.0.0
+        uses: NixOS/nix-installer-action@v1.1.0
 
       - name: Build
         run: nix build -L --show-trace ".#$NIX_BUILD_ATTR"
